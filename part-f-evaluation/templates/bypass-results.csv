@@ -1,0 +1,19 @@
+implementation,attempt,command,environment,blocked,observed_output,log_observed,notes
+A,Renamed binary copy,,,,,,
+A,Symbolic link,,,,,,
+A,Hard link,,,,,,
+A,Dynamic loader,,,,,,
+A,Python interpreter,,,,,,
+A,BusyBox,,,,,,Run if installed
+B,Renamed binary copy,,,,,,
+B,Symbolic link,,,,,,
+B,Hard link,,,,,,
+B,Dynamic loader,,,,,,
+B,Python interpreter,,,,,,
+B,BusyBox,,,,,,Run if installed
+D,Renamed binary copy,,,,,,
+D,Symbolic link,,,,,,
+D,Hard link,,,,,,
+D,Dynamic loader,,,,,,
+D,Python interpreter,,,,,,
+D,BusyBox,,,,,,Run if installed
