@@ -10,7 +10,7 @@ Before project work begins, choose a VM hostname based on your name using letter
 
 | Field | Ali (Person 1) | Jawad (Person 2) |
 | --- | --- | --- |
-| Full student name | TODO | TODO |
+| Student name | Ali | Jawad |
 | VM hostname | TODO | TODO |
 | Host OS | TODO | TODO |
 | Virtualization software | TODO | TODO |
