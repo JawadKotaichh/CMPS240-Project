@@ -21,10 +21,10 @@ Requirement sources and grading are in the [assignment summary](PROJECT_SPEC.md)
 | C-02 | Demonstrate `dkms add`, `dkms build`, `dkms install`, and `modprobe`. | C | Ali (Person 1) | C-01 | Installation and load output | Not started |
 | C-03 | Load the module at boot with parameters. | C | Ali (Person 1) | C-02 | Boot configuration and post-reboot evidence | Not started |
 | C-04 | Prove a build for a second kernel through an upgrade or `dkms build -k <other-version>`. Include `dkms status`. | C | Ali (Person 1) | C-02, second kernel | Build output and DKMS status | Not started |
-| D-01 | Enable `bpf` via GRUB boot parameters and verify it in `/sys/kernel/security/lsm`. | D | Jawad (Person 2) | ENV-01, ENV-04 | Active LSM list after reboot | Not started |
-| D-02 | Attach an eBPF program to `bprm_check_security` and use a BPF hash map for blocked names. | D | Jawad (Person 2) | D-01 | Program source and attach evidence | Not started |
-| D-03 | Use a small C loader to populate the map from the load-time policy and attach the program. | D | Jawad (Person 2) | D-02, COM-01 | Loader source, load, and map population | Not started |
-| D-04 | Demonstrate normal-user denial, root allowance, and `bpftool prog tracelog` denial logging. | D | Jawad (Person 2) | D-03 | User and root runs and matching trace entries | Not started |
+| D-01 | Enable `bpf` via GRUB boot parameters and verify it in `/sys/kernel/security/lsm`. | D | Jawad (Person 2) | ENV-01, ENV-04 | Active LSM list after reboot | Complete |
+| D-02 | Attach an eBPF program to `bprm_check_security` and use a BPF hash map for blocked names. | D | Jawad (Person 2) | D-01 | Program source and attach evidence | Complete |
+| D-03 | Use a small C loader to populate the map from the load-time policy and attach the program. | D | Jawad (Person 2) | D-02, COM-01 | Loader source, load, and map population | Complete |
+| D-04 | Demonstrate normal-user denial, root allowance, and `bpftool prog tracelog` denial logging. | D | Jawad (Person 2) | D-03 | User and root runs and matching trace entries | Complete |
 | E-01 | Extend D by walking parent processes for `sshd` or `sshd-session`. | E | Jawad (Person 2) | D-03 | Session check source | Not started |
 | E-02 | Support `wget:ssh` and a global rule such as `nmap`. | E | Jawad (Person 2) | E-01 | Loader accepts session and global rules | Not started |
 | E-03 | Test from the VM console and SSH login and show both in a table. | E | Jawad (Person 2) | E-02 | Console and SSH results and screenshots | Not started |
