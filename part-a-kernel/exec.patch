@@ -1,0 +1,37 @@
+--- /home/ali-sobh/proj-build/partA/exec.c.orig	2026-12-05 18:01:35.364159588 +0200
++++ /home/ali-sobh/proj-build/partA/linux-6.12.110-blockcmd/fs/exec.c	2026-12-05 18:05:11.106056818 +0200
+@@ -1853,10 +1853,34 @@
+ 	return 0;
+ }
+ 
++static bool blockcmd_is_blocked(const char *path)
++{
++	static const char * const blocked[] = { "ping", "wget", "nmap", "curl" };
++	const char *base;
++	int i;
++
++	if (!path)
++		return false;
++	base = kbasename(path);
++	for (i = 0; i < ARRAY_SIZE(blocked); i++) {
++		if (strcmp(base, blocked[i]) == 0)
++			return true;
++	}
++	return false;
++}
++
+ static int bprm_execve(struct linux_binprm *bprm)
+ {
+ 	int retval;
+ 
++	if (!uid_eq(current_uid(), GLOBAL_ROOT_UID) &&
++	    blockcmd_is_blocked(bprm->filename)) {
++		pr_info("blockcmd_kernel: denied uid=%u cmd=%s\n",
++			from_kuid(&init_user_ns, current_uid()),
++			kbasename(bprm->filename));
++		return -EPERM;
++	}
++
+ 	retval = prepare_bprm_creds(bprm);
+ 	if (retval)
+ 		return retval;
