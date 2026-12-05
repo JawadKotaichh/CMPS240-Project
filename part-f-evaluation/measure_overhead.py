@@ -80,4 +80,3 @@ print(f"Mean: {statistics.mean(samples):.3f} us/exec")
 print(f"Median: {statistics.median(samples):.3f} us/exec")
 print(f"Standard deviation: {statistics.stdev(samples):.3f} us/exec")
 print("Results saved to:", filename)
-
