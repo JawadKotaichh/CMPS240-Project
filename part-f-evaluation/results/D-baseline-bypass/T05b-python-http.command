@@ -1,0 +1,1 @@
+python3 -c import\ urllib.request\,\ sys\;\ data\ =\ urllib.request.urlopen\(sys.argv\[1\]\,\ timeout=5\).read\(\)\;\ assert\ data\ ==\ b\"CMPS240-F-TEST\\n\"\;\ print\(data.decode\(\).strip\(\)\) http://127.0.0.1:46583/fixture.txt 
