@@ -28,7 +28,7 @@ Part A uses the custom kernel. Parts B–E use the stock Ubuntu kernel. Part F u
 | Allocated vCPUs | Not recorded | 6 |
 | Allocated RAM | Not recorded | 11 GiB |
 | VM disk size and free space | Not recorded | Virtual disk: 120 GB; root filesystem: 117 GB total, 89 GB available |
-| VM snapshot taken | Snapshot visible in the Part A recording; timing not independently verified | Yes - K1-preinstall-jk23 |
+| VM snapshot taken | Yes. Jawad confirmed it was taken before project work. The snapshot is visible in the Part A recording. | Yes - K1-preinstall-jk23 |
 | Secure Boot disabled | Not independently recorded | Yes |
 | Non-root test user | ali-sobh, UID 1000 | jawad-kotaich, UID 1000 |
 | Relevant stock-kernel configuration | Kretprobe behavior verified in Part B | CONFIG_BPF_LSM=y |
