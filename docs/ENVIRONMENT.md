@@ -1,45 +1,143 @@
-# Environment record
 
-## Assignment requirements
+# Environment Record
 
-Do project work in an Ubuntu VM with at least 2 CPUs, 4 GB RAM, and 40 GB free disk. Take a snapshot before starting, disable Secure Boot in the VM firmware, and use a normal non-root test account. Part A uses the custom kernel. For Parts B through F, select the stock Ubuntu kernel from GRUB as directed in the [assignment](assignment.pdf). When Part F evaluates A, record the custom kernel needed for that implementation. Record the active kernel for every run.
+## Assignment Requirements
 
-Before project work begins, choose a VM hostname based on your name using letters, digits, and hyphens. In the VM, run `sudo hostnamectl set-hostname firstname-lastname` with your chosen hostname, update the hostname on the `127.0.1.1` line of `/etc/hosts`, and open a new terminal or reboot. Verify with `hostname` and check that the prompt shows your hostname. Recheck the prompt after reboots, on the custom kernel, and over SSH.
+Project work must be performed inside an Ubuntu virtual machine with at least 2 CPUs, 4 GB RAM, and 40 GB of free disk space.
 
-## Student records
+Before starting project work:
+- Take a pre-project VM snapshot.
+- Disable Secure Boot in the VM firmware.
+- Use a normal, non-root test account.
+- Configure a VM hostname based on the student's name.
+- Record the active kernel version for every project run.
+
+Part A uses the custom kernel. Parts B through F use the stock Ubuntu kernel as directed in the assignment. When Part F evaluates Part A, record the custom kernel used for that implementation.
+
+## Student Environment Records
 
 | Field | Ali (Person 1) | Jawad (Person 2) |
-| --- | --- | --- |
+|---|---|---|
 | Student name | Ali | Jawad |
-| VM hostname | TODO | TODO |
-| Host OS | TODO | TODO |
-| Virtualization software | TODO | TODO |
-| Ubuntu release | TODO | TODO |
-| Architecture | TODO | TODO |
-| Stock kernel version (`uname -r`) | TODO | TODO |
-| Allocated vCPUs | TODO | TODO |
-| Allocated RAM | TODO | TODO |
-| VM disk size and free space | TODO | TODO |
-| VM snapshot taken | TODO | TODO |
-| Secure Boot disabled | TODO | TODO |
-| Non-root test user | TODO | TODO |
-| Relevant stock-kernel configuration | TODO | TODO |
-| BPF LSM availability (especially Part D) | TODO | TODO |
+| VM hostname | TODO | JawadKotaich |
+| Host OS | TODO | Windows 11 |
+| Virtualization software | TODO | Oracle VirtualBox |
+| Ubuntu release | TODO | Ubuntu 24.04.4 LTS |
+| Architecture | TODO | ARM64 (aarch64) |
+| Stock kernel version (`uname -r`) | TODO | 7.0.0-43-generic |
+| Allocated vCPUs | TODO | 6 |
+| Allocated RAM | TODO | 11 GiB |
+| VM disk size and free space | TODO | Root filesystem: 117 GB total, 89 GB available |
+| VM snapshot taken | TODO | Yes - K1-preinstall-jk23 |
+| Secure Boot disabled | TODO | Yes |
+| Non-root test user | TODO | jawad-kotaich |
+| Relevant stock-kernel configuration | TODO | CONFIG_BPF_LSM=y |
+| BPF LSM availability (especially Part D) | TODO | Kernel support compiled in; runtime activation verified through `/sys/kernel/security/lsm` |
 
-Collect the guest details inside Ubuntu:
+## Collecting Environment Information
+
+Run the following commands inside the Ubuntu VM to collect and verify the environment details:
 
 ```bash
+echo "===== OPERATING SYSTEM ====="
 lsb_release -a
+
+echo "===== KERNEL ====="
 uname -r
 uname -m
+
+echo "===== RESOURCES ====="
 nproc
 free -h
-df -h
+df -h /
+
+echo "===== SECURE BOOT ====="
+mokutil --sb-state
+
+echo "===== KERNEL CONFIGURATION ====="
+grep CONFIG_BPF_LSM /boot/config-$(uname -r)
+
+echo "===== ACTIVE LSMs ====="
+cat /sys/kernel/security/lsm
+
+echo "===== HOSTNAME ====="
+hostname
+
+echo "===== CURRENT USER ====="
+whoami
+id
+```
+
+## VM Hostname Configuration
+
+Each student must configure a hostname based on their name before starting project work.
+
+For Jawad, the configured hostname is:
+
+`JawadKotaich`
+
+Verify the hostname using:
+
+```bash
+hostname
+```
+
+If hostname configuration is needed:
+
+```bash
+sudo hostnamectl set-hostname JawadKotaich
+```
+
+Update the `127.0.1.1` entry in `/etc/hosts` accordingly.
+
+Open a new terminal or reboot and verify that the terminal prompt displays the correct hostname.
+
+Recheck the hostname after reboots, when booting the custom kernel, and during SSH sessions.
+
+## BPF LSM Configuration (Part D)
+
+The kernel must support BPF LSM.
+
+Jawad's environment reports:
+
+```text
+CONFIG_BPF_LSM=y
+```
+
+For Part D, enable BPF LSM through the GRUB boot parameters by including `bpf` in the `lsm=` list.
+
+After rebooting, verify runtime activation:
+
+```bash
 cat /sys/kernel/security/lsm
 ```
 
-For Part D, enable `bpf` in the kernel LSM list through the GRUB boot parameters, reboot, and then use `cat /sys/kernel/security/lsm` to verify that the active list contains `bpf`.
+The output must contain `bpf`.
 
-## Team coordination recommendation
+The active LSM list must be captured as project evidence.
 
-Use the same Ubuntu release and stock kernel version if practical. Compare architecture and relevant kernel features before interpreting results across the two VMs. The assignment specifies minimum resources and leaves the Ubuntu release and kernel version open.
+## Kernel Selection
+
+| Project Part | Required Kernel |
+|---|---|
+| Part A | Custom patched Ubuntu kernel |
+| Part B | Stock Ubuntu kernel |
+| Part C | Stock Ubuntu kernel |
+| Part D | Stock Ubuntu kernel with BPF LSM enabled |
+| Part E | Stock Ubuntu kernel with BPF LSM enabled |
+| Part F | Custom kernel for A; stock kernel for B and D |
+
+Record `uname -r` before every experiment to ensure that the correct kernel is active.
+
+## Team Coordination
+
+Both students should use the same Ubuntu release and stock kernel version where practical.
+
+Before comparing experimental results, document:
+- Ubuntu release and kernel version.
+- CPU architecture and allocated resources.
+- Relevant kernel configuration options.
+- Active LSM configuration.
+- Any differences between the two virtual machine environments.
+
+The assignment specifies minimum hardware resources but leaves the Ubuntu release and kernel version open.
