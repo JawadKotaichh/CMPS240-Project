@@ -1,0 +1,13 @@
+Test	Exit_status	Result
+T00-direct	0	SUCCESS
+T01-renamed-copy	0	SUCCESS
+T02-symbolic-link	0	SUCCESS
+T03-hard-link	NA	SETUP_FAILED
+T03-owned-control	0	SUCCESS
+T03-owned-hardlink	0	SUCCESS
+T04-dynamic-loader	0	SUCCESS
+T05a-python-subprocess	0	SUCCESS
+T00-http-control	0	SUCCESS
+T05b-python-http	0	SUCCESS
+T06-busybox	0	SUCCESS
+T07-allowed-command	0	SUCCESS
