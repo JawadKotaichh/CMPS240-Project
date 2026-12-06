@@ -29,10 +29,10 @@ Requirement sources and grading are in the [assignment summary](PROJECT_SPEC.md)
 | E-02 | Support `wget:ssh` and a global rule such as `nmap`. | E | Jawad (Person 2) | E-01 | Loader accepts session and global rules | Complete |
 | E-03 | Test from the VM console and SSH login and show both in a table. | E | Jawad (Person 2) | E-02 | Console and SSH results and screenshots | Complete |
 | E-04 | Start `tmux` inside SSH, report the actual behavior, and explain the ancestry limitation and an improvement. | E | Jawad (Person 2) | E-03 | tmux capture, observations, and explanation | Complete |
-| F-01 | Write `bypass_tests.sh` and run it against A, B, and D. | F | Both | A-03, B-03, D-04 | Script and identified runs for all three mechanisms | Partial - D complete, A and B pending |
-| F-02 | Cover a renamed binary copy, symlink, hard link, dynamic loader, interpreter, and BusyBox if installed. | F | Both | F-01 | Attempt outcomes for each implementation | Partial - D complete, A and B pending |
-| F-03 | Record whether each attempt was blocked and explain why. | F | Both | F-02 | Comparative bypass table and explanations | Partial - D complete, A and B pending |
-| F-04 | Measure enforcement overhead. | F | Both | A-03, B-03, D-04 | Raw samples, conditions, and overhead comparison | Partial - D complete, A and B pending |
+| F-01 | Write `bypass_tests.sh` and run it against A, B, and D. | F | Both | A-03, B-03, D-04 | Script and identified runs for all three mechanisms | Complete — standardized A/B/D runs and summaries recorded in `part-f-evaluation/results/` |
+| F-02 | Cover a renamed binary copy, symlink, hard link, dynamic loader, interpreter, and BusyBox if installed. | F | Both | F-01 | Attempt outcomes for each implementation | Complete — installed-binary hard-link setup limitation and user-owned hard-link fallback documented |
+| F-03 | Record whether each attempt was blocked and explain why. | F | Both | F-02 | Comparative bypass table and explanations | Complete — comparative outcomes and explanations in `part-f-evaluation/results/F-results.md` |
+| F-04 | Measure enforcement overhead. | F | Both | A-03, B-03, D-04 | Raw samples, conditions, and overhead comparison | Complete — three runs per condition for A/B/D; calculations and environment limitations documented |
 | SUB-01 | Submit the patch, module and Makefile, DKMS files, eBPF program and loader, and bypass script. | Submission | Both | A–F | Source deliverables | Not started |
 | SUB-02 | Document exact reproduction steps for all parts on a fresh Ubuntu VM. | Submission | Both | A–F | Verified reproduction README | Not started |
 | SUB-03 | Submit a PDF report with captioned screenshots of steps and verification for every part and written explanations of what was done and why. Include kernel version, denial, root access, logs, DKMS status, and active LSMs. | Submission | Both | A–F | Captioned PDF report with required captures | Not started |

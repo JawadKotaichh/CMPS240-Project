@@ -160,5 +160,5 @@ Normal-user ping execution succeeded again.
 
 Part D evaluation completed.
 
-The final cross-mechanism comparison requires
-the corresponding Part A and Part B results.
+See [F-results.md](F-results.md) for the completed Part A, Part B, and Part D comparative analysis.
+
