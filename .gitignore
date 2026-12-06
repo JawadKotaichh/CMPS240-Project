@@ -51,3 +51,9 @@ Thumbs.db
 # Python generated files
 __pycache__/
 *.pyc
+
+# Local video-production inputs and notes
+/VIDEO2_JAWAD_CODE_EXPLANATION_PROMPT.md
+/videos/person2/
+/videos/video[12]-ali.mp4
+/videos/video[12]-jawad.mp4

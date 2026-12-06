@@ -1,3 +1,3 @@
 # Report
 
-Both students own the final PDF. Use the [report outline](../docs/REPORT_OUTLINE.md) and [evidence plan](../docs/EVIDENCE_PLAN.md). Include captioned screenshots and explanations across A–F and answer all six questions in assignment Section 7.
+[Download the final project report](CMPS240_Project_Report.pdf). It covers Parts A–F, the six Section 7 questions, and captioned evidence. The original captures are under [evidence](../evidence/), and the [Part F results](../part-f-evaluation/results/F-results.md) include the comparison and performance tables.

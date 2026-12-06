@@ -12,27 +12,29 @@ Before starting project work:
 - Configure a VM hostname based on the student's name.
 - Record the active kernel version for every project run.
 
-Part A uses the custom kernel. Parts B through F use the stock Ubuntu kernel as directed in the assignment. When Part F evaluates Part A, record the custom kernel used for that implementation.
+Part A uses the custom kernel. Parts B–E use the stock Ubuntu kernel. Part F uses the kernel appropriate to each mechanism and records it with the result.
 
 ## Student Environment Records
 
 | Field | Ali (Person 1) | Jawad (Person 2) |
 |---|---|---|
-| Student name | Ali | Jawad |
-| VM hostname | TODO | JawadKotaich |
-| Host OS | TODO | Windows 11 |
-| Virtualization software | TODO | Oracle VirtualBox |
-| Ubuntu release | TODO | Ubuntu 24.04.4 LTS |
-| Architecture | TODO | ARM64 (aarch64) |
-| Stock kernel version (`uname -r`) | TODO | 7.0.0-43-generic |
-| Allocated vCPUs | TODO | 6 |
-| Allocated RAM | TODO | 11 GiB |
-| VM disk size and free space | TODO | Virtual disk: 120 GB; root filesystem: 117 GB total, 89 GB available |
-| VM snapshot taken | TODO | Yes - K1-preinstall-jk23 |
-| Secure Boot disabled | TODO | Yes |
-| Non-root test user | TODO | jawad-kotaich |
-| Relevant stock-kernel configuration | TODO | CONFIG_BPF_LSM=y |
-| BPF LSM availability (especially Part D) | TODO | Kernel support compiled in; runtime activation verified through `/sys/kernel/security/lsm` |
+| Student name | Ali Sobh | Jawad Kotaich |
+| VM hostname | ali-sobh | JawadKotaich |
+| Host OS | Not recorded | Windows 11 |
+| Virtualization software | Oracle VirtualBox | Oracle VirtualBox |
+| Ubuntu release | Ubuntu; point release not recorded | Ubuntu 24.04.4 LTS |
+| Architecture | x86_64 | ARM64 (aarch64) |
+| Stock kernel version (`uname -r`) | 7.0.0-44-generic | 7.0.0-43-generic |
+| Allocated vCPUs | Not recorded | 6 |
+| Allocated RAM | Not recorded | 11 GiB |
+| VM disk size and free space | Not recorded | Virtual disk: 120 GB; root filesystem: 117 GB total, 89 GB available |
+| VM snapshot taken | Snapshot visible in the Part A recording; timing not independently verified | Yes - K1-preinstall-jk23 |
+| Secure Boot disabled | Not independently recorded | Yes |
+| Non-root test user | ali-sobh, UID 1000 | jawad-kotaich, UID 1000 |
+| Relevant stock-kernel configuration | Kretprobe behavior verified in Part B | CONFIG_BPF_LSM=y |
+| BPF LSM availability (especially Part D) | Not part of Ali's tests | Kernel support compiled in; runtime activation verified through `/sys/kernel/security/lsm` |
+
+Ali's custom kernel was `6.12.110-blockcmd`. The kernel and account values come from the [Part A](../evidence/person1/A/) and [Part C](../evidence/person1/C/) evidence. Jawad's values come from [the recorded Part D environment](../evidence/person2/D/01-environment-verification.png).
 
 ## Collecting Environment Information
 

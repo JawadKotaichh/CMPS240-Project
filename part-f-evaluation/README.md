@@ -31,19 +31,23 @@ Keep standard Linux hard-link protection unchanged. Distinguish hard-link setup 
 
 ## Standardized evaluation commands
 
-Run from the `part-f-evaluation` directory. Substitute A, B, or D for the mechanism being evaluated.
+Use a fresh working directory so the tracked results stay intact. From the repository root, install the analysis prerequisites and create an output directory in the VM:
 
-With enforcement inactive:
+    sudo apt install python3 file
+    export PROJECT_ROOT="$PWD"
+    cd "$(mktemp -d "$HOME/cmps240-evaluation.XXXXXX")"
 
-    ./bypass_tests.sh A baseline
-    python3 measure_overhead.py A baseline 1
+Use the scripts from `$PROJECT_ROOT/part-f-evaluation` and keep the working directory outside the checkout. Select the baseline or protected kernel and policy state before each measurement. Use the stock kernel without a project loader for the B/D baseline, Part B's loaded module for protected B, and Part D's attached loader for protected D. Record the kernel used for each A condition. Remove any DKMS autoload configuration from the test environment before collecting baseline measurements.
+
+For the overhead benchmark, substitute A, B, or D for the mechanism being measured. With enforcement inactive:
+
+    python3 "$PROJECT_ROOT/part-f-evaluation/measure_overhead.py" A baseline 1
 
 With the selected enforcement mechanism active:
 
-    ./bypass_tests.sh A protected
-    python3 measure_overhead.py A protected 1
+    python3 "$PROJECT_ROOT/part-f-evaluation/measure_overhead.py" A protected 1
 
-Repeat the baseline and protected performance measurements with run number 2. For run 3, follow the documented measurement-order protocol.
+Repeat with run numbers 2 and 3 using the [measurement order](../docs/TESTING_PLAN.md#overhead). Appendix A.6 of the [project report](../report/CMPS240_Project_Report.pdf) records the original functional-test commands and condition labels. The test records and consolidated outcomes are linked below.
 
 Verify the enforcement state before each experiment. The script arguments only label the measurements; they do not activate or deactivate enforcement.
 
@@ -73,8 +77,8 @@ The detailed Part D record is available in [results/D-results.md](results/D-resu
 - [Part A and Part B evidence](../evidence/person1/F/)
 - [Part D evidence](../evidence/person2/F/)
 
-## Status and remaining submission work
+## Report and videos
 
 The Part F comparative analysis is complete for the recorded test plan. The installed-binary hard-link setup limitation and the non-matched cross-mechanism performance environments are documented in the consolidated report.
 
-The remaining project submission work is separate from Part F: integrate the results into the final report, reproduce the required demonstrations, and prepare the project videos.
+The comparative results are discussed in the [project report](../report/CMPS240_Project_Report.pdf) and the [two final videos](../videos/README.md).

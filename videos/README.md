@@ -1,3 +1,8 @@
 # Videos
 
-Both students own the video deliverables. Video 1 explains each stage in the student's own words and demonstrates it live. Video 2 explains the kernel patch, module, DKMS files, eBPF program and loader, session check, and evaluation script. In both, show and say the student's name at the start and keep the terminal prompt visible. The suggested length is 10–15 minutes per video. See the [assignment requirements](../docs/PROJECT_SPEC.md#deliverables).
+Both videos have on-screen English captions and run 14:57. Ali Sobh presents first, followed by Jawad Kotaich.
+
+| Deliverable | Contents | Jawad's section starts |
+| --- | --- | --- |
+| [Video 1](video1-final.mp4) | Live demonstrations and recorded evaluation results | 7:53 |
+| [Video 2](video2-final.mp4) | Source code and evaluation walkthrough | 6:49 |
