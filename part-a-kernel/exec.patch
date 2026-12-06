@@ -1,5 +1,5 @@
---- /home/ali-sobh/proj-build/partA/exec.c.orig	2026-12-05 18:01:35.364159588 +0200
-+++ /home/ali-sobh/proj-build/partA/linux-6.12.110-blockcmd/fs/exec.c	2026-12-05 18:05:11.106056818 +0200
+--- a/fs/exec.c
++++ b/fs/exec.c
 @@ -1853,10 +1853,34 @@
  	return 0;
  }

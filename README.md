@@ -23,7 +23,7 @@ Ali and Jawad can develop their assigned parts in parallel. C packages B, E exte
 
 - [config/](config/) contains the baseline and Part E policies.
 - [docs/](docs/) contains the assignment, specification summary, environment record, [testing plan](docs/TESTING_PLAN.md), [evidence plan](docs/EVIDENCE_PLAN.md), and [report outline](docs/REPORT_OUTLINE.md).
-- [Part A](part-a-kernel/README.md), [Part B](part-b-module/README.md), [Part C](part-c-dkms/README.md), [Part D](part-d-ebpf/README.md), [Part E](part-e-session/README.md), and [Part F](part-f-evaluation/README.md) each describe their scope and deliverables.
+- [Part A](part-a-kernel/README.md), [Part B](part-b-lkm/README.md), [Part C](part-c-dkms/README.md), [Part D](part-d-ebpf/README.md), [Part E](part-e-session/README.md), and [Part F](part-f-evaluation/README.md) each describe their scope and deliverables.
 - [evidence/](evidence/) holds each student's captures. [report/](report/README.md) and [videos/](videos/README.md) describe the joint submission work.
 
 Exact reproduction steps for each part on a fresh Ubuntu VM will be added as the implementations become available and verified jointly before submission.
