@@ -27,7 +27,7 @@ Part A uses the custom kernel. Parts B through F use the stock Ubuntu kernel as 
 | Stock kernel version (`uname -r`) | TODO | 7.0.0-43-generic |
 | Allocated vCPUs | TODO | 6 |
 | Allocated RAM | TODO | 11 GiB |
-| VM disk size and free space | TODO | Root filesystem: 117 GB total, 89 GB available |
+| VM disk size and free space | TODO | Virtual disk: 120 GB; root filesystem: 117 GB total, 89 GB available |
 | VM snapshot taken | TODO | Yes - K1-preinstall-jk23 |
 | Secure Boot disabled | TODO | Yes |
 | Non-root test user | TODO | jawad-kotaich |
